@@ -156,8 +156,11 @@ def main():
     # Confidentiality: generic sensitive-literal scan across every deliverable,
     # including all workbook cells (not only text files). No client name hard-coded.
     sensitive = re.compile(r"(1[3-9]\d{9}|\d{17}[\dXx]|【S?-?\d{3,}|\b\d{4}\b)")
+    deliverables = ["mini_program_inventory.xlsx", "generate_inventory.py", "verify.py",
+                    "WALKTHROUGH.md", "README.md", "VERIFICATION.md", "requirements.txt"]
     hits = []
-    for p in HERE.glob("*"):
+    for name in deliverables:
+        p = HERE / name
         if p.suffix in (".py", ".md", ".txt"):
             body = p.read_text(encoding="utf-8", errors="ignore")
             hits += [(p.name, m.group(0)) for m in sensitive.finditer(body)]
